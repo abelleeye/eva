@@ -14,7 +14,7 @@ export default function Mermaid({ code }: { code: string }) {
     ;(async () => {
       try {
         const mermaid = (await import('mermaid')).default
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: theme === 'dark' ? 'dark' : 'default' })
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', layout: 'dagre', theme: theme === 'dark' ? 'dark' : 'default' })
         const out = await mermaid.render(id, code)
         if (!cancelled) {
           setSvg(out.svg)
