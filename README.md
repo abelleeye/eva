@@ -4,8 +4,6 @@ A professional Markdown editor and developer toolbox as a Chrome extension (Mani
 
 [Chrome Web Store](https://chrome.google.com/webstore/detail/eva/dcjhacinagjbejleicefnpcnbeffhihi)
 
-![store](./image/eva_store_pic.png)
-
 ## Features
 
 - **Markdown** (first tool): CodeMirror 6 editor, live preview with synced scrolling, GFM, KaTeX math, Mermaid diagrams, syntax highlighting, multi-document tabs, outline sidebar, find/replace, drag & drop, autosave, export to .md / HTML / PDF
