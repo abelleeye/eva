@@ -1,43 +1,39 @@
 # [EVA](https://github.com/abelleeye/eva)
-一款因作者需求而生的一款极简风谷歌扩展!
 
-[扩展商店地址](https://chrome.google.com/webstore/detail/eva/dcjhacinagjbejleicefnpcnbeffhihi)
-![商店](./image/eva_store_pic.png)
+A professional Markdown editor and developer toolbox as a Chrome extension (Manifest V3). Offline, zero permissions.
 
-# logo作者
-Peter Qian(钱学毅)
+[Chrome Web Store](https://chrome.google.com/webstore/detail/eva/dcjhacinagjbejleicefnpcnbeffhihi)
 
-# 功能
+![store](./image/eva_store_pic.png)
 
-- 时间戳转换
-- 图片查看器 YUV RGB etc
-- 图片转base64
-- base64转图片
-- 字符串编解码(md5, base64, uri)
-- JSON格式化(json format, json to xml, json to yaml)
-- 在线编写Markdown
-  
-# 使用方法
-直接点击扩展图标会弹出主页面
+## Features
 
-# 页面截图
+- **Markdown** (first tool): CodeMirror 6 editor, live preview with synced scrolling, GFM, KaTeX math, Mermaid diagrams, syntax highlighting, multi-document tabs, outline sidebar, find/replace, drag & drop, autosave, export to .md / HTML / PDF
+- **Timestamp**: any time zone, auto-detect s / ms / us / ns, ISO 8601 / RFC 2822 / relative output
+- **Image viewer**: YU12, YV12, NV12, NV21, YUYV, UYVY, RGB/BGR packed and planar, RGBA/BGRA, Gray; pixel inspector, zoom, export to PNG / JPEG / raw
+- **Image / Base64**: drag, paste or choose an image; decode Base64 / data URL back to an image
+- **Encode / Decode**: Base64 (and URL-safe), URL, HTML entities, Hex, Unicode, MD5, SHA-1/256/512
+- **JSON**: format, minify, sort keys, validate, JSONPath, to YAML / XML / CSV, YAML to JSON
+- Dark mode, Chinese / English UI
 
-![timestamp](./image/eva_timestamp.png)
-![image_viewer](./image/eva_image_viewer.png)
-![image_base64](./image/eva_image_base64.png)
-![base64_image](./image/eva_base64_image.png)
-![code](./image/eva_code.png)
-![json](./image/eva_json.png)
-![markdown](./image/eva_markdown.png)
+Logo by Peter Qian (钱学毅).
 
+## Development
 
-# 离线安装方法
+```bash
+npm install
+npm run dev        # dev server with HMR (load dist/ as unpacked extension)
+npm test           # unit tests (Vitest)
+npm run build      # typecheck + production build into dist/
+npm run zip        # build and package eva-v<version>.zip for the Chrome Web Store
+```
 
-## 自行编译
-1. `yarn` 安装依赖
-2. `yarn build` 将编译好的 `dist` 文件夹拖拽进谷歌浏览器中。
+The previous webpack/Material-UI implementation is kept in `legacy/` for reference.
 
-## 下载RELEASE
-下载RELEASE最新版本
-解压缩dist.tar
-将解压缩的 `dist` 文件夹拖拽到chrome扩展页面
+## Install offline
+
+Run `npm run build`, open `chrome://extensions`, enable Developer mode and load the `dist` folder.
+
+## Privacy
+
+Eva requests no permissions and sends no data anywhere. Documents are stored only in your browser's local storage.
