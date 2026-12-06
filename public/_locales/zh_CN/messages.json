@@ -1,4 +1,4 @@
 {
   "extName": { "message": "Eva - Markdown 编辑器与开发者工具箱" },
-  "extDescription": { "message": "专业的 Markdown 编辑器（实时预览、公式、图表、导出），以及时间戳、图片、Base64、JSON、编解码等工具。离线可用，零权限。" }
+  "extDescription": { "message": "专业的 Markdown 编辑器，支持实时预览、公式和图表，另含时间戳、JSON、Base64、图片等工具。离线可用，零权限。" }
 }
