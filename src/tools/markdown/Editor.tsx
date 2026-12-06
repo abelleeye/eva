@@ -68,8 +68,8 @@ export default function Editor({ value, onChange, viewRef }: Props) {
           EditorView.lineWrapping,
           theme,
           keymap.of([
-            { key: 'Mod-b', run: (v) => (wrap(v, '**', '**', 'bold'), true) },
-            { key: 'Mod-i', run: (v) => (wrap(v, '*', '*', 'italic'), true) },
+            { key: 'Mod-b', run: (v) => (wrap(v, '**', '**'), true) },
+            { key: 'Mod-i', run: (v) => (wrap(v, '*', '*'), true) },
             { key: 'Mod-k', run: (v) => (link(v), true) },
             indentWithTab,
             ...closeBracketsKeymap,

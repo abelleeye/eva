@@ -26,7 +26,7 @@ export function loadDocs(fallbackContent: string): Doc[] {
   } catch {
     /* ignore */
   }
-  return [{ id: newId(), name: 'welcome.md', content: fallbackContent }]
+  return [{ id: newId(), name: 'untitled.md', content: fallbackContent }]
 }
 
 export function saveDocs(docs: Doc[]) {

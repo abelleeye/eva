@@ -35,4 +35,4 @@ export function insertBlock(view: EditorView, text: string) {
   view.focus()
 }
 
-export const link = (v: EditorView) => wrap(v, '[', '](https://)', 'text')
+export const link = (v: EditorView) => wrap(v, '[', '](https://)')

@@ -7,7 +7,6 @@ import Preview from './Preview'
 import { insertBlock, link, prefixLines, wrap } from './commands'
 import { buildHtml, download, printHtml } from './exporter'
 import { stats } from './stats'
-import { defaultDoc } from './defaultDoc'
 import { loadActive, loadDocs, newId, saveActive, saveDocs, type Doc } from './docs'
 import { extractOutline } from './outline'
 
@@ -38,7 +37,7 @@ export default function MarkdownTool() {
   const { lang } = useLang()
   const tr = (zh: string, en: string) => (lang === 'zh' ? zh : en)
 
-  const [docs, setDocs] = useState<Doc[]>(() => loadDocs(defaultDoc))
+  const [docs, setDocs] = useState<Doc[]>(() => loadDocs(''))
   const [activeId, setActiveId] = useState(() => loadActive(docs))
   const [mode, setMode] = useState<Mode>(() => load(MODE_KEY, 'split') as Mode)
   const [showOutline, setShowOutline] = useState(() => load(OUTLINE_KEY, '1') === '1')
@@ -168,10 +167,10 @@ export default function MarkdownTool() {
   }
 
   const tools: { label: string; title: string; run: () => void }[] = [
-    { label: 'B', title: tr('加粗 (Ctrl+B)', 'Bold (Ctrl+B)'), run: withView((v) => wrap(v, '**', '**', 'bold')) },
-    { label: 'I', title: tr('斜体 (Ctrl+I)', 'Italic (Ctrl+I)'), run: withView((v) => wrap(v, '*', '*', 'italic')) },
-    { label: 'S', title: tr('删除线', 'Strikethrough'), run: withView((v) => wrap(v, '~~', '~~', 'text')) },
-    { label: '</>', title: tr('行内代码', 'Inline code'), run: withView((v) => wrap(v, '`', '`', 'code')) },
+    { label: 'B', title: tr('加粗 (Ctrl+B)', 'Bold (Ctrl+B)'), run: withView((v) => wrap(v, '**', '**')) },
+    { label: 'I', title: tr('斜体 (Ctrl+I)', 'Italic (Ctrl+I)'), run: withView((v) => wrap(v, '*', '*')) },
+    { label: 'S', title: tr('删除线', 'Strikethrough'), run: withView((v) => wrap(v, '~~', '~~')) },
+    { label: '</>', title: tr('行内代码', 'Inline code'), run: withView((v) => wrap(v, '`', '`')) },
     { label: 'H1', title: tr('一级标题', 'Heading 1'), run: withView((v) => prefixLines(v, '# ')) },
     { label: 'H2', title: tr('二级标题', 'Heading 2'), run: withView((v) => prefixLines(v, '## ')) },
     { label: 'H3', title: tr('三级标题', 'Heading 3'), run: withView((v) => prefixLines(v, '### ')) },
@@ -180,7 +179,7 @@ export default function MarkdownTool() {
     { label: '1.', title: tr('有序列表', 'Numbered list'), run: withView((v) => prefixLines(v, (i) => `${i + 1}. `)) },
     { label: '☑', title: tr('任务列表', 'Task list'), run: withView((v) => prefixLines(v, '- [ ] ')) },
     { label: '🔗', title: tr('链接 (Ctrl+K)', 'Link (Ctrl+K)'), run: withView(link) },
-    { label: '🖼', title: tr('图片', 'Image'), run: withView((v) => wrap(v, '![', '](https://)', 'alt')) },
+    { label: '🖼', title: tr('图片', 'Image'), run: withView((v) => wrap(v, '![', '](https://)')) },
     { label: '{ }', title: tr('代码块', 'Code block'), run: withView((v) => insertBlock(v, '```js\n\n```')) },
     { label: '▦', title: tr('表格', 'Table'), run: withView((v) => insertBlock(v, '| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n|  |  |  |')) },
     { label: '∑', title: tr('数学公式', 'Math block'), run: withView((v) => insertBlock(v, '$$\n\n$$')) },
