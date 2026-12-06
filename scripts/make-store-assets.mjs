@@ -9,43 +9,84 @@ mkdirSync(out, { recursive: true })
 
 const URL = 'http://localhost:4173/index.html'
 
-const doc = [
-  '# Project Notes',
-  '',
-  'Write in Markdown, see the result instantly. Everything stays **offline** in your browser.',
-  '',
-  '## Why Eva',
-  '',
-  '- [x] Live preview with synced scrolling',
-  '- [x] Math, diagrams and code highlighting',
-  '- [x] Export to Markdown, HTML and PDF',
-  '',
-  '## Math',
-  '',
-  '$$',
-  '\\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}',
-  '$$',
-  '',
-  '## Diagram',
-  '',
-  '```mermaid',
-  'graph LR',
-  '  A[Write] --> B[Preview] --> C[Export]',
-  '```',
-  '',
-  '## Code',
-  '',
-  '```ts',
-  'const greet = (name: string) => `Hello, ${name}!`',
-  '```',
-  '',
-  '| Tool | Purpose |',
-  '| --- | --- |',
-  '| Markdown | Write and export |',
-  '| JSON | Format and convert |',
-  '| Timestamp | Any time zone |',
-  '',
-].join('\n')
+const FENCE = '```'
+
+const docs = {
+  en: [
+    '# Weekly Report',
+    '',
+    'Highlights from the week. Everything is stored **locally** in the browser.',
+    '',
+    '## Progress',
+    '',
+    '- [x] Ship the new editor',
+    '- [x] Migrate the toolbox',
+    '- [ ] Publish the update',
+    '',
+    '## Growth',
+    '',
+    '$$',
+    'g = \\frac{v_1 - v_0}{v_0}',
+    '$$',
+    '',
+    '## Workflow',
+    '',
+    FENCE + 'mermaid',
+    'graph LR',
+    '  A[Draft] --> B[Review] --> C[Publish]',
+    FENCE,
+    '',
+    '## Snippet',
+    '',
+    FENCE + 'ts',
+    'export const sum = (a: number, b: number) => a + b',
+    FENCE,
+    '',
+    '| Task | Status |',
+    '| --- | --- |',
+    '| Editor | Done |',
+    '| Toolbox | Done |',
+    '| Release | In progress |',
+    '',
+  ].join('\n'),
+  zh: [
+    '# 周报',
+    '',
+    '本周要点。所有内容都**保存在本地**浏览器中。',
+    '',
+    '## 进展',
+    '',
+    '- [x] 新编辑器上线',
+    '- [x] 工具箱迁移完成',
+    '- [ ] 发布更新',
+    '',
+    '## 增长',
+    '',
+    '$$',
+    'g = \\frac{v_1 - v_0}{v_0}',
+    '$$',
+    '',
+    '## 流程',
+    '',
+    FENCE + 'mermaid',
+    'graph LR',
+    '  A[起草] --> B[评审] --> C[发布]',
+    FENCE,
+    '',
+    '## 代码',
+    '',
+    FENCE + 'ts',
+    'export const sum = (a: number, b: number) => a + b',
+    FENCE,
+    '',
+    '| 任务 | 状态 |',
+    '| --- | --- |',
+    '| 编辑器 | 完成 |',
+    '| 工具箱 | 完成 |',
+    '| 发布 | 进行中 |',
+    '',
+  ].join('\n'),
+}
 
 const browser = await chromium.launch()
 
@@ -56,10 +97,10 @@ async function shot(name, { hash, lang, theme, prep }) {
     ([l, t, d]) => {
       localStorage.setItem('eva.lang', l)
       localStorage.setItem('eva.theme', t)
-      localStorage.setItem('eva.md.docs', JSON.stringify([{ id: 'demo', name: 'notes.md', content: d }]))
+      localStorage.setItem('eva.md.docs', JSON.stringify([{ id: 'demo', name: l === 'zh' ? '周报.md' : 'report.md', content: d }]))
       localStorage.setItem('eva.md.active', 'demo')
     },
-    [lang, theme, doc],
+    [lang, theme, docs[lang]],
   )
   await page.goto(`${URL}#${hash}`)
   await page.waitForTimeout(1500)
@@ -71,30 +112,36 @@ async function shot(name, { hash, lang, theme, prep }) {
   await ctx.close()
 }
 
-await shot('screenshot-1-markdown.png', { hash: 'markdown', lang: 'en', theme: 'light' })
-await shot('screenshot-2-markdown-dark.png', { hash: 'markdown', lang: 'en', theme: 'dark' })
-await shot('screenshot-3-json.png', { hash: 'json', lang: 'en', theme: 'light' })
-await shot('screenshot-4-timestamp.png', {
-  hash: 'timestamp',
-  lang: 'en',
-  theme: 'light',
-  prep: async (p) => {
-    await p.fill('input[placeholder^="seconds"]', '1700000000')
-  },
-})
-await shot('screenshot-5-codec.png', {
-  hash: 'codec',
-  lang: 'en',
-  theme: 'dark',
-  prep: async (p) => {
-    await p.fill('textarea:not([readonly])', 'Hello, Eva!')
-  },
-})
+for (const lang of ['en', 'zh']) {
+  const sfx = lang === 'zh' ? '-zh' : ''
+  await shot(`screenshot-1-markdown${sfx}.png`, { hash: 'markdown', lang, theme: 'light' })
+  await shot(`screenshot-2-markdown-dark${sfx}.png`, { hash: 'markdown', lang, theme: 'dark' })
+  await shot(`screenshot-3-json${sfx}.png`, { hash: 'json', lang, theme: 'light' })
+  await shot(`screenshot-4-timestamp${sfx}.png`, {
+    hash: 'timestamp',
+    lang,
+    theme: 'light',
+    prep: async (p) => {
+      await p.locator('section input').first().fill('1700000000')
+    },
+  })
+  await shot(`screenshot-5-codec${sfx}.png`, {
+    hash: 'codec',
+    lang,
+    theme: 'dark',
+    prep: async (p) => {
+      await p.fill('textarea:not([readonly])', lang === 'zh' ? '你好，Eva！' : 'Hello, Eva!')
+    },
+  })
+}
 await browser.close()
 
-// Store icon: 128x128, 24-bit PNG on the logo's own dark circle, flattened onto white
-await sharp({ create: { width: 128, height: 128, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: await sharp(readFileSync(path.join(root, 'design/logo.svg')), { density: 384 }).resize(96, 96).png().toBuffer(), left: 16, top: 16 }]).png().toFile(path.join(out, 'store-icon-128.png'))
-console.log('wrote store-icon-128.png (transparent corners flattened onto white)')
+// Store icon: 128x128 PNG, transparent background, 16px padding
+await sharp({ create: { width: 128, height: 128, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  .composite([{ input: await sharp(readFileSync(path.join(root, 'design/logo.svg')), { density: 384 }).resize(96, 96).png().toBuffer(), left: 16, top: 16 }])
+  .png()
+  .toFile(path.join(out, 'store-icon-128.png'))
+console.log('wrote store-icon-128.png (transparent)')
 
 // Small promo tile 440x280, no alpha
 const logo = await sharp(readFileSync(path.join(root, 'design/logo.svg')), { density: 384 }).resize(150, 150).png().toBuffer()
