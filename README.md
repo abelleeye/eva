@@ -16,8 +16,6 @@ A professional Markdown editor and developer toolbox as a Chrome extension (Mani
 - **JSON**: format, minify, sort keys, validate, JSONPath, to YAML / XML / CSV, YAML to JSON
 - Dark mode, Chinese / English UI
 
-Logo by Peter Qian (钱学毅).
-
 ## Development
 
 ```bash
