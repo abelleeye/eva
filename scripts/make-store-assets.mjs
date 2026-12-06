@@ -93,7 +93,7 @@ await shot('screenshot-5-codec.png', {
 await browser.close()
 
 // Store icon: 128x128, 24-bit PNG on the logo's own dark circle, flattened onto white
-await sharp(path.join(root, 'public/icons/eva_128.png')).flatten({ background: '#ffffff' }).removeAlpha().png().toFile(path.join(out, 'store-icon-128.png'))
+await sharp({ create: { width: 128, height: 128, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: await sharp(readFileSync(path.join(root, 'design/logo.svg')), { density: 384 }).resize(96, 96).png().toBuffer(), left: 16, top: 16 }]).png().toFile(path.join(out, 'store-icon-128.png'))
 console.log('wrote store-icon-128.png (transparent corners flattened onto white)')
 
 // Small promo tile 440x280, no alpha
