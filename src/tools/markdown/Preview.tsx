@@ -1,4 +1,4 @@
-import { Children, Suspense, isValidElement, lazy, useDeferredValue, useState, type ReactNode, type Ref } from 'react'
+import { Children, Suspense, isValidElement, lazy, useDeferredValue, useEffect, useState, type ReactNode, type Ref } from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
@@ -42,20 +42,21 @@ function textOf(node: ReactNode): string {
 function CodeBlock({ children }: { children?: ReactNode }) {
   const [copied, setCopied] = useState(false)
   return (
-    <pre>
+    <div className="code-wrap">
       <button
         type="button"
         className="copy-btn"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => {
-          navigator.clipboard.writeText(textOf(children).replace(/\n$/, ''))
+          void navigator.clipboard.writeText(textOf(children).replace(/\n$/, ''))
           setCopied(true)
           setTimeout(() => setCopied(false), 1200)
         }}
       >
         {copied ? 'Copied' : 'Copy'}
       </button>
-      {children}
-    </pre>
+      <pre>{children}</pre>
+    </div>
   )
 }
 
@@ -78,8 +79,24 @@ const components: Components = {
 
 export default function Preview({ source, ref }: { source: string; ref?: Ref<HTMLDivElement> }) {
   const deferred = useDeferredValue(source)
+  const [selecting, setSelecting] = useState(false)
+  useEffect(() => {
+    const stop = () => setSelecting(false)
+    document.addEventListener('mouseup', stop)
+    window.addEventListener('blur', stop)
+    return () => {
+      document.removeEventListener('mouseup', stop)
+      window.removeEventListener('blur', stop)
+    }
+  }, [])
   return (
-    <div ref={ref} className="md-preview h-full overflow-auto">
+    <div
+      ref={ref}
+      className={'md-preview h-full overflow-auto' + (selecting ? ' selecting' : '')}
+      onMouseDown={(e) => {
+        if (e.button === 0 && !(e.target as HTMLElement).closest('.copy-btn')) setSelecting(true)
+      }}
+    >
       <article className="markdown-body">
         <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>
           {deferred}

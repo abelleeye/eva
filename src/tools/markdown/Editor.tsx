@@ -29,12 +29,16 @@ const theme = EditorView.theme({
   '&': { height: '100%', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontSize: '14px' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'ui-monospace, SFMono-Regular, Consolas, monospace', lineHeight: '1.7' },
-  '.cm-content': { padding: '16px 8px', caretColor: 'var(--fg)' },
+  // Horizontal spacing belongs on .cm-line: padding on .cm-content makes multi-line selections start left of the text.
+  '.cm-content': { padding: '16px 0', caretColor: 'var(--fg)' },
+  '.cm-line': { padding: '0 14px' },
   '.cm-gutters': { backgroundColor: 'var(--bg)', color: 'var(--fg-muted)', border: 'none' },
-  '.cm-activeLine': { backgroundColor: 'var(--bg-soft)' },
-  '.cm-activeLineGutter': { backgroundColor: 'var(--bg-soft)' },
-  '.cm-cursor': { borderLeftColor: 'var(--fg)' },
-  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: 'color-mix(in srgb, var(--accent) 30%, transparent)' },
+  '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--fg) 5%, transparent)' },
+  '.cm-activeLineGutter': { backgroundColor: 'color-mix(in srgb, var(--fg) 5%, transparent)' },
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--fg)' },
+  // The extra .cm-editor outranks CodeMirror's built-in light selection colors.
+  '&.cm-editor .cm-selectionLayer .cm-selectionBackground': { backgroundColor: 'color-mix(in srgb, var(--accent) 35%, transparent)' },
+  '&.cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': { backgroundColor: 'color-mix(in srgb, var(--accent) 50%, transparent)' },
 })
 
 interface Props {
