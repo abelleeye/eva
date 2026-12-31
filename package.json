@@ -1,6 +1,6 @@
 {
   "name": "eva",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "type": "module",
   "description": "Eva: a professional Markdown editor and developer toolbox as a Chrome extension",
